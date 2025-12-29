@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tài nguyên OER: Nhập môn Python cho người mới (0→1)</title>
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: rgba(255,255,255,.06);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --line: rgba(255,255,255,.14);
+      --accent: #7c3aed;
+      --accent2:#22c55e;
+      --warn:#f59e0b;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1100px 600px at 20% -10%, rgba(124,58,237,.45), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(34,197,94,.22), transparent 55%),
+        radial-gradient(900px 700px at 50% 110%, rgba(245,158,11,.12), transparent 60%),
+        var(--bg);
+      line-height:1.6;
+    }
+    a{color:inherit}
+    .wrap{max-width:1024px; margin:0 auto; padding: 24px 18px 80px;}
+    header{padding: 18px 0 8px;}
+    .hero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-top: 14px;
+    }
+    @media (max-width: 880px){.hero{grid-template-columns:1fr}}
+    .card{
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      backdrop-filter: blur(10px);
+    }
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      margin: 10px 0 18px;
+      background: rgba(11,18,32,.72);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 12px;
+      backdrop-filter: blur(12px);
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items:center;
+      justify-content: space-between;
+    }
+    .brand{display:flex; gap:10px; align-items:center; padding: 2px 6px;}
+    .brand b{letter-spacing:.2px}
+    .nav{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    .pill{
+      text-decoration:none;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      transition: .15s ease;
+    }
+    .pill:hover{transform: translateY(-1px); color: var(--text); border-color: rgba(255,255,255,.28);}
+    .title{
+      font-size: clamp(28px, 4vw, 44px);
+      margin: 0 0 6px;
+      line-height:1.1;
+      letter-spacing: -.02em;
+    }
+    .subtitle{margin: 0; color: var(--muted)}
+    .badgeRow{display:flex; gap:10px; flex-wrap: wrap; margin-top: 12px;}
+    .badge{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.82);
+    }
+    .badge strong{color: #fff}
+    h2{margin: 34px 0 10px; font-size: 26px; letter-spacing: -.01em;}
+    h3{margin: 18px 0 6px; font-size: 18px;}
+    .muted{color: var(--muted)}
+    .callout{
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.05);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+    .callout.ok{border-left-color: var(--accent2)}
+    .callout.warn{border-left-color: var(--warn)}
+    code, pre{font-family: var(--mono)}
+    pre{
+      background: rgba(0,0,0,.38);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding: 12px 14px;
+      overflow:auto;
+    }
+    .twoCol{display:grid; grid-template-columns: 1fr 1fr; gap: 12px;}
+    @media (max-width: 880px){.twoCol{grid-template-columns:1fr}}
+    .mini{font-size: 13px; color: var(--muted);}
+    .list{padding-left: 18px; margin: 8px 0 0;}
+    .footer{
+      margin-top: 34px;
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+    }
+    .imgBox{display:flex; gap: 12px; align-items:center; justify-content: center; height: 100%;}
+    .imgBox img{
+      max-width: 180px;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 12px 20px rgba(0,0,0,.35));
+    }
+    .kpi{display:flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;}
+    .kpi .chip{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      padding: 10px 12px;
+      border-radius: 16px;
+      min-width: 210px;
+    }
+    .kpi .chip b{display:block; color:#fff; font-size: 14px;}
+    .kpi .chip span{display:block; color: var(--muted); font-size: 12px; margin-top: 2px;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header id="gioi-thieu">
+      <div class="topbar">
+        <div class="brand">
+          <span style="display:inline-block;width:10px;height:10px;border-radius:999px;background:var(--accent)"></span>
+          <b>Tài nguyên OER</b>
+          <span class="mini">• Nhập môn Python (0→1)</span>
+        </div>
+        <nav class="nav" aria-label="Điều hướng">
+          <a class="pill" href="#gioi-thieu">Giới thiệu</a>
+          <a class="pill" href="#phan-1">Phần 1: CC BY</a>
+          <a class="pill" href="#phan-2">Phần 2: CC BY-NC-ND</a>
+          <a class="pill" href="#nguon">Nguồn tài nguyên</a>
+          <a class="pill" href="#giay-phep">Giấy phép</a>
+        </nav>
+      </div>
+
+      <div class="hero">
+        <div class="card">
+          <h1 class="title">Tài nguyên OER: Nhập môn Python cho người mới (0→1)</h1>
+          <p class="subtitle">
+            Website này là một tài nguyên giáo dục mở (OER) do mình tự tạo để giúp bạn bắt đầu viết Python một cách “đủ dùng – dễ nhớ – thực hành được ngay”.
+            Nội dung được chia làm 2 phần với 2 giấy phép Creative Commons khác nhau.
+          </p>
+
+          <div class="badgeRow">
+            <span class="badge"><strong>Chủ đề:</strong> Python căn bản</span>
+            <span class="badge"><strong>Đối tượng:</strong> Người mới</span>
+            <span class="badge"><strong>Thời lượng:</strong> 60–90 phút</span>
+          </div>
+
+          <div class="kpi">
+            <div class="chip">
+              <b>Mục tiêu 1</b>
+              <span>Hiểu biến, kiểu dữ liệu, điều kiện, vòng lặp</span>
+            </div>
+            <div class="chip">
+              <b>Mục tiêu 2</b>
+              <span>Viết hàm nhỏ và thao tác danh sách/dict</span>
+            </div>
+            <div class="chip">
+              <b>Mục tiêu 3</b>
+              <span>Làm 1 mini-project “theo dõi chi tiêu”</span>
+            </div>
+          </div>
+
+          <div class="callout ok">
+            <b>Cam kết OER:</b> Hình minh hoạ bên cạnh có giấy phép mở (CC0 / CC BY-SA) và được ghi công đầy đủ ở mục “Nguồn tài nguyên”.
+            Nội dung bài học do mình tự viết; phần 1 phát hành theo CC BY, phần 2 theo CC BY-NC-ND.
+          </div>
+
+          <p class="mini">Tác giả: <b>[ĐỔI TÊN Ở ĐÂY]</b> • Năm: 2025</p>
+        </div>
+
+        <div class="card">
+          <div class="imgBox" aria-label="Minh hoạ OER">
+            <!-- CC0 image -->
+            <img alt="Open book icon (CC0)" src="https://upload.wikimedia.org/wikipedia/commons/f/f3/Open_book_01.svg" />
+            <!-- CC BY-SA image -->
+            <img alt="Books emoji (CC BY-SA)" src="https://upload.wikimedia.org/wikipedia/commons/a/a2/OpenMoji-color_1F4DA.svg" />
+          </div>
+          <p class="mini" style="margin:10px 0 0">
+            Ghi chú: 2 hình minh hoạ giữ nguyên giấy phép gốc (xem mục “Nguồn tài nguyên”).
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <section id="phan-1">
+      <h2>Phần 1: CC BY — “Python 0→1: học nhanh để làm được việc”</h2>
+      <div class="card">
+        <p class="muted">
+          Phần này được cấp phép <b>CC BY 4.0</b>: bạn có thể dùng lại, chỉnh sửa, phối lại, và sử dụng thương mại — chỉ cần ghi công tác giả.
+        </p>
+
+        <div class="twoCol">
+          <div>
+            <h3>1) Python là gì (nói ngắn gọn)</h3>
+            <p>
+              Python là ngôn ngữ lập trình dễ đọc, phù hợp để tự động hoá việc lặt vặt, xử lý dữ liệu, và viết công cụ nhỏ.
+              Khi mới học, mục tiêu không phải “nhớ hết”, mà là <b>viết được đoạn mã chạy đúng</b> và biết tra cứu.
+            </p>
+
+            <h3>2) Biến & kiểu dữ liệu (đủ dùng)</h3>
+            <ul class="list">
+              <li><code>int</code>, <code>float</code>: số</li>
+              <li><code>str</code>: chữ</li>
+              <li><code>list</code>: danh sách</li>
+              <li><code>dict</code>: từ điển (key → value)</li>
+            </ul>
+
+            <pre><code># Ví dụ tự viết (CC BY)
+name = "Lan"
+age = 20
+scores = [8.5, 9.0, 7.5]
+
+avg = sum(scores) / len(scores)
+print(f"{name} ({age} tuổi) có điểm TB = {avg:.2f}")</code></pre>
+          </div>
+
+          <div>
+            <h3>3) Điều kiện & vòng lặp (cốt lõi)</h3>
+            <pre><code># Điều kiện
+money = 120_000
+if money &gt;= 100_000:
+    print("Hôm nay ăn cơm + trà sữa (có kiểm soát).")
+else:
+    print("Ăn cơm thôi, tuần sau bù!")
+
+# Vòng lặp
+items = ["cơm", "cà phê", "xăng"]
+for x in items:
+    print("Mua:", x)</code></pre>
+
+            <div class="callout warn">
+              <b>Lỗi hay gặp:</b> thụt đầu dòng (indent) sai. Python “cực nghiêm” với khoảng trắng.
+            </div>
+
+            <h3>4) Hàm: đóng gói việc lặp lại</h3>
+            <pre><code>def format_vnd(n):
+    return f"{n:,} đ".replace(",", ".")
+
+print(format_vnd(1250000))  # 1.250.000 đ</code></pre>
+          </div>
+        </div>
+
+        <h3>5) Mini-project (10–15 phút): sổ chi tiêu siêu đơn giản</h3>
+        <p class="muted">Bạn nhập các khoản chi, chương trình tính tổng và in ra 3 khoản lớn nhất.</p>
+        <pre><code>expenses = [
+    {"name": "Cà phê", "amount": 45000},
+    {"name": "Ăn trưa", "amount": 60000},
+    {"name": "Gửi xe", "amount": 5000},
+    {"name": "Mua sách", "amount": 120000},
+]
+
+total = sum(x["amount"] for x in expenses)
+top3 = sorted(expenses, key=lambda x: x["amount"], reverse=True)[:3]
+
+print("Tổng chi:", total, "đ")
+print("Top 3 khoản lớn nhất:")
+for x in top3:
+    print("-", x["name"], ":", x["amount"], "đ")</code></pre>
+
+        <div class="callout ok">
+          <b>Ghi công (Attribution) cho phần 1:</b><br/>
+          Tác giả: <b>[ĐỔI TÊN Ở ĐÂY]</b>. “Python 0→1: học nhanh để làm được việc”. License: CC BY 4.0.
+        </div>
+      </div>
+    </section>
+
+    <section id="phan-2">
+      <h2>Phần 2: CC BY-NC-ND — “Phiếu ôn tập + tự kiểm tra (không phái sinh)”</h2>
+      <div class="card">
+        <p class="muted">
+          Phần này được cấp phép <b>CC BY-NC-ND 4.0</b>: bạn được chia sẻ lại nguyên văn, phi thương mại, không sửa đổi/không tạo phái sinh — và phải ghi công.
+        </p>
+
+        <h3>A) Bảng tóm tắt 12 dòng (dễ mang đi học)</h3>
+        <ul class="list">
+          <li><b>Biến</b> là nhãn dán cho dữ liệu; đặt tên rõ để đọc lại không bối rối.</li>
+          <li><b>List</b> dùng khi cần thứ tự; <b>dict</b> dùng khi cần tra theo khoá.</li>
+          <li><b>if/elif/else</b> giúp chương trình “quyết định”.</li>
+          <li><b>for</b> để lặp qua danh sách; <b>while</b> khi chưa biết trước số vòng lặp.</li>
+          <li><b>Hàm</b> = tái sử dụng + giảm lặp + dễ kiểm thử.</li>
+          <li><b>Đọc code</b> quan trọng ngang viết code: nhìn input → xử lý → output.</li>
+          <li><b>Lỗi</b> là bình thường: đọc thông báo lỗi và thử nhỏ từng bước.</li>
+          <li><b>In ra</b> (print) để debug nhanh; sau đó mới nâng lên logging.</li>
+          <li><b>Đừng tối ưu sớm</b>: ưu tiên đúng → rõ → rồi mới nhanh.</li>
+          <li><b>Quy tắc vàng</b>: viết chương trình cho “bạn của 2 tuần sau” đọc.</li>
+          <li><b>Thực hành</b> ít nhưng đều: 15 phút/ngày hơn 3 tiếng/tuần.</li>
+          <li><b>Ghi công</b> khi dùng tài nguyên mở: Title–Author–Source–License.</li>
+        </ul>
+
+        <h3>B) Tự kiểm tra (8 câu)</h3>
+        <ol class="list">
+          <li>Khi nào nên dùng <code>dict</code> thay vì <code>list</code>?</li>
+          <li>Vì sao Python cần thụt đầu dòng?</li>
+          <li>Viết 1 câu lệnh <code>if</code> kiểm tra điểm &gt;= 5.</li>
+          <li>Khác nhau giữa <code>for</code> và <code>while</code>?</li>
+          <li>Hàm giúp ích gì cho việc bảo trì mã?</li>
+          <li>Cho list <code>[2, 4, 6]</code>, tính trung bình.</li>
+          <li>Giải thích “ưu tiên đúng → rõ → rồi mới nhanh”.</li>
+          <li>Nêu một cách debug khi code chạy sai.</li>
+        </ol>
+
+        <h3>C) Đáp án gợi ý (ngắn)</h3>
+        <pre><code>1) Khi cần tra cứu theo khoá (ví dụ: {"ten": "...", "tuoi": 20})
+2) Vì indent thể hiện khối lệnh (block)
+3) if score &gt;= 5: print("Đạt")
+4) for lặp qua tập có sẵn; while lặp theo điều kiện
+5) Tái sử dụng, giảm lặp, dễ đọc/đổi một chỗ
+6) sum(lst)/len(lst)
+7) Làm đúng trước, viết dễ hiểu trước, rồi mới tối ưu
+8) In từng biến trung gian / chia nhỏ bài toán</code></pre>
+
+        <div class="callout warn">
+          <b>Ghi chú license:</b> Phần 2 (CC BY-NC-ND) không cho phép bạn chỉnh sửa nội dung này khi chia sẻ lại.
+          Nếu bạn cần bản “cho phép sửa”, hãy dùng Phần 1 (CC BY) làm nền.
+        </div>
+
+        <div class="callout ok">
+          <b>Ghi công (Attribution) cho phần 2:</b><br/>
+          Tác giả: <b>[ĐỔI TÊN Ở ĐÂY]</b>. “Phiếu ôn tập + tự kiểm tra (không phái sinh)”. License: CC BY-NC-ND 4.0.
+        </div>
+      </div>
+    </section>
+
+    <section id="nguon">
+      <h2>Nguồn tài nguyên OER được sử dụng</h2>
+      <div class="card">
+        <p class="muted">
+          Bảng dưới đây ghi rõ các nguồn có giấy phép mở (và/hoặc giấy phép tự do) mà website này đã <b>sử dụng trực tiếp</b> (hình minh hoạ) và <b>tham khảo</b> (liên kết học thêm).
+        </p>
+
+        <h3>1) Tài nguyên dùng trực tiếp (hình minh hoạ)</h3>
+        <ul class="list">
+          <li>
+            <b>Open_book_01.svg</b> — Author: Template:F.P. (Open Clip Art Library) — Source: Wikimedia Commons —
+            License: CC0 1.0 — <code>https://commons.wikimedia.org/wiki/File:Open_book_01.svg</code>
+          </li>
+          <li>
+            <b>OpenMoji-color_1F4DA.svg (📚)</b> — Source: OpenMoji / Wikimedia Commons —
+            License: CC BY-SA 4.0 — <code>https://commons.wikimedia.org/wiki/File:OpenMoji-color_1F4DA.svg</code>
+          </li>
+        </ul>
+
+        <h3>2) Tài nguyên tham khảo (đọc thêm)</h3>
+        <ul class="list">
+          <li><b>Python Documentation — License</b> — <code>https://docs.python.org/3/license.html</code></li>
+          <li><b>Wikibooks: Python Programming</b> (CC BY-SA / GFDL) — <code>https://en.wikibooks.org/wiki/Python_Programming</code></li>
+          <li><b>OpenClipart FAQ</b> (CC0) — <code>https://openclipart.org/faq</code></li>
+          <li><b>OpenMoji FAQ</b> (CC BY-SA 4.0) — <code>https://openmoji.org/faq/</code></li>
+        </ul>
+
+        <p class="mini">
+          Lưu ý: Các liên kết “tham khảo” chỉ để người học đọc thêm; nội dung bài học ở Phần 1 &amp; Phần 2 là do mình tự viết.
+        </p>
+      </div>
+    </section>
+
+    <section id="giay-phep">
+      <h2>Thông tin về giấy phép</h2>
+      <div class="card">
+        <div class="twoCol">
+          <div>
+            <h3>Phần 1: CC BY 4.0 (Attribution)</h3>
+            <p>Bạn có thể chia sẻ, chỉnh sửa, phối lại và dùng thương mại — miễn là ghi công.</p>
+            <p class="mini">Chi tiết: <code>https://creativecommons.org/licenses/by/4.0/</code></p>
+          </div>
+
+          <div>
+            <h3>Phần 2: CC BY-NC-ND 4.0</h3>
+            <p>Bạn có thể chia sẻ lại nguyên văn, phi thương mại, không phái sinh — và phải ghi công.</p>
+            <p class="mini">Chi tiết: <code>https://creativecommons.org/licenses/by-nc-nd/4.0/</code></p>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <b>Quan trọng:</b> Hình minh hoạ (CC0 / CC BY-SA) giữ nguyên giấy phép gốc như đã ghi ở mục “Nguồn tài nguyên”.
+          Giấy phép CC BY và CC BY-NC-ND chỉ áp dụng cho <b>nội dung do tác giả tạo</b> trong từng phần tương ứng.
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <b>2025 • Tài nguyên OER: Nhập môn Python (0→1)</b><br/>
+      Nội dung do tác giả tự tạo, phát hành theo 2 giấy phép khác nhau ở từng phần.
+    </footer>
+  </div>
+
+  <script>
+    // Smooth scroll (không phụ thuộc thư viện)
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+        history.replaceState(null, "", id);
+      });
+    });
+  </script>
+</body>
+</html>
